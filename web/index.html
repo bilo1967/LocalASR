@@ -19,7 +19,7 @@
     <style>
       #transcript {
         margin-top: 0.65rem;
-        padding: 1.15rem 1.25rem;
+        padding: 0.85rem 1rem;
         min-height: 9rem;
         border: 1px solid var(--ms-line);
         border-radius: var(--ms-radius);
@@ -74,13 +74,12 @@
     <main class="ms-shell ms-main">
       <header class="ms-hero">
         <div class="heading-row">
-          <h1>Live Transcription with Moonshine AI</h1>
+          <h1 title="Speech recognition runs locally in your browser. No audio is uploaded.">Live Transcription with Moonshine AI</h1>
           <label class="theme-toggle">
             <input type="checkbox" id="darkTheme" role="switch">
             <span>Dark mode</span>
           </label>
         </div>
-        <p>Speech recognition runs locally in your browser. No audio is uploaded.</p>
       </header>
 
       <div class="workspace">
@@ -113,12 +112,9 @@
           <p class="ms-loading-note" id="loadingNote"></p>
         </div>
 
-        <div id="transcript" aria-live="polite" tabindex="0" aria-label="Transcription">
+        <div id="transcript" title="Live phrases are provisional. Latency badges are reported by the recognition engine." aria-live="polite" tabindex="0" aria-label="Transcription">
           <span class="placeholder">Your words will appear here.</span>
         </div>
-        <p class="latency-note">
-          Live phrases are provisional. Latency badges are reported by the recognition engine.
-        </p>
 
         <div class="transcript-actions">
           <div class="ms-row" style="flex-wrap:wrap">
@@ -133,8 +129,7 @@
         </section>
 
         <section class="ms-card bias-panel" id="biasPanel">
-        <h2 class="ms-card__title">Terminology and context</h2>
-        <p class="ms-card__hint" style="margin-top:0.75rem">Optional recognition hints. Use the same language as the speech. Hints favor terms but do not guarantee their recognition.</p>
+        <h2 class="ms-card__title" title="Optional recognition hints. Use the same language as the speech. Hints favor terms but do not guarantee their recognition.">Terminology and context</h2>
         <label for="biasMode">Recognition hints</label>
         <select class="ms-input" id="biasMode">
           <option value="none">None</option>
@@ -142,10 +137,9 @@
           <option value="context">Context</option>
         </select>
         <div style="margin-top:0.75rem">
-          <label for="keytermBoost">Keyterm boost: <output id="boostValue" for="keytermBoost">2.0</output></label>
+          <label for="keytermBoost" title="Default: 2.0. Stop listening to change the boost.">Keyterm boost: <output id="boostValue" for="keytermBoost">2.0</output></label>
           <input id="keytermBoost" type="range" min="0" max="10" step="0.5" value="2" style="display:block;width:100%;accent-color:var(--ms-accent-a)">
           <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--ms-muted)"><span>0</span><span>10</span></div>
-          <p class="ms-card__hint">Default: 2.0. Stop listening to change the boost.</p>
         </div>
         <div id="termsField" hidden style="margin-top:0.75rem">
           <label for="keyterms">Keyterms (one per line or comma-separated)</label>
@@ -158,8 +152,8 @@
           <input class="ms-input" id="maxTerms" type="number" min="1" max="200" step="1" value="50" style="max-width:8rem">
         </div>
         <div class="ms-row" style="margin-top:0.75rem;flex-wrap:wrap">
-          <button class="ms-btn" id="applyBias" type="button" disabled>Apply while listening</button>
-          <span class="ms-muted" id="biasStatus" role="status">Applied automatically at the start of transcription.</span>
+          <button class="ms-btn" id="applyBias" title="Hints are applied automatically at the start of transcription." type="button" disabled>Apply while listening</button>
+          <span class="ms-muted" id="biasStatus" role="status"></span>
         </div>
         </section>
       </div>

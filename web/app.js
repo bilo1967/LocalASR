@@ -79,7 +79,7 @@ function biasControls(){
   $('applyBias').disabled=busy||!running||!available;
   $('keytermBoost').disabled=busy||running||!available||mode==='none';
   if(!available) $('biasStatus').textContent='Recognition hints require a streaming model.';
-  else if(!running && !busy && !$('biasStatus').textContent.startsWith('Recognition hints rejected')) $('biasStatus').textContent='Applied automatically at the start of transcription.';
+  else if(!running && !busy && !$('biasStatus').textContent.startsWith('Recognition hints rejected')) $('biasStatus').textContent='';
 }
 
 function controls(){
@@ -90,7 +90,7 @@ function controls(){
   $('toggle').classList.toggle('is-live',running);
   $('toggle').setAttribute('aria-label', $('micLabel').textContent);
   biasControls();
-  $('modeNote').textContent=streaming()?'Streaming model: microphone or audio file.':'Legacy model: audio file only. Moonshine Community License applies.';
+  $('modeNote').textContent=streaming()?'':'Legacy model: audio file only. Moonshine Community License applies.';
 }
 
 // Render final and provisional lines without interpreting recognized text as HTML.

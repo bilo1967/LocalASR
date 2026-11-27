@@ -74,7 +74,7 @@
     align-items: start;
     gap: 1rem;
 }
-.workspace > .ms-card { min-width: 0; padding: 1.25rem; }
+.workspace > .ms-card { min-width: 0; padding: 1rem; }
 .model-controls {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -83,7 +83,8 @@
 }
 .device-control { grid-column: 1 / -1; }
 .model-controls select { min-width: 0; max-width: 100%; }
-.transcription-panel .ms-mic { width: 3.75rem; height: 3.75rem; }
+.transcription-panel .ms-mic { width: 3.25rem; height: 3.25rem; }
+.transcription-panel .ms-mic svg { width: 1.7rem; height: 1.7rem; }
 .transcription-panel .ms-mic-row { gap: 0.85rem; }
 .transcription-panel .ms-status { margin: 0.2rem 0 0; }
 .transcription-panel .ms-loading:not(.is-open) { display: none; }
@@ -165,3 +166,17 @@
     #transcript { max-height: 45vh; }
     .bias-panel #keyterms, .bias-panel #context { max-height: 35vh; min-height: 5rem; }
 }
+
+
+/* Compact controls and header; keep the available height for text. */
+.ms-hero { padding: 0.8rem 0 0.85rem; }
+.heading-row { margin-bottom: 0; }
+.ms-hero h1 { font-size: clamp(1.55rem, 1.1rem + 1.5vw, 2.35rem); }
+.workspace .ms-input, .workspace .ms-select,
+.workspace .ms-textarea { padding: 0.4rem 0.6rem; }
+.workspace .ms-btn { padding: 0.4rem 0.8rem; }
+.model-controls { gap: 0.45rem; margin-bottom: 0.6rem; }
+.transcript-actions { padding-top: 0.6rem; margin-top: 0.6rem; }
+.bias-panel .ms-card__title { margin-bottom: 0.55rem; }
+#modeNote:empty, #biasStatus:empty { display: none; }
+#biasStatus { font-size: 0.85rem; overflow-wrap: anywhere; }
