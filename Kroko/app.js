@@ -125,6 +125,8 @@ try{
   const [languages,list]=await Promise.all(['languages','models'].map(p=>json('https://license.kroko.ai/api/public/v1/'+p)));
   models=list.filter(m=>m.streaming&&m.type==='free'&&m.url).sort((a,b)=>a.name.localeCompare(b.name));
   for(const l of languages.filter(l=>models.some(m=>m.language_iso===l.iso)).sort((a,b)=>a.name.localeCompare(b.name)))$('language').add(new Option(l.name,l.iso));
-  if([...$('language').options].some(o=>o.value==='it'))$('language').value='it';
+  // Prefer Italian regardless of the catalog's ISO code convention.
+  const italian=[...$('language').options].find(o=>/^(it|ita)([-_].*)?$/i.test(o.value)||/^(Italian|Italiano)$/i.test(o.text.trim()));
+  if(italian) italian.selected=true;
   ready=true;updateModels();loading.setStatus('Ready to load model','ready');
 }catch(e){fail(e);}controls();
