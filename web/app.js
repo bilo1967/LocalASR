@@ -29,25 +29,6 @@ function updateModels(){
   for(const arch of catalog[$('language').value].slice(1)) $('model').add(new Option(arch.replace('Streaming',' Streaming'),arch));
   controls();
 }
-// Explicit CDN manifests from the upstream v0.1.6 model catalog.
-// Avoid the published WASM catalog lookup for non-English languages.
-function modelUrls(){
-  const lang=$('language').value;
-  const arch=$('model').value;
-  const base='https://download.moonshine.ai/model/';
-  let dir, names;
-  if(arch.endsWith('Streaming')){
-    const size=arch.replace('Streaming','').toLowerCase();
-    const date=lang==='en'?'26_11_02':lang==='ja'?'26_08_23':'26_08_24';
-    dir=size+'-streaming-'+lang+'/quantized_'+date;
-    names=['adapter.ort','cross_kv.ort','decoder_kv.ort','encoder.ort','frontend.model.ort','frontend.weights.ort','streaming_config.json','tokenizer.bin'];
-  }else{
-    const name=arch.toLowerCase()+'-'+lang;
-    dir=name+'/quantized/'+name;
-    names=['encoder_model.ort','decoder_model_merged.ort','tokenizer.bin'];
-  }
-  return Object.fromEntries(names.map(name=>[name,base+dir+'/'+name]));
-}
 function streaming(){return $('model').value.endsWith('Streaming');}
 function key(){return $('language').value+':'+$('model').value;}
 function controls(){
@@ -81,7 +62,6 @@ async function getMic(){
   mic?.close();mic=null;
   const instance=new MicTranscriber().language($('language').value).modelArch(ModelArch[$('model').value])
     .onProgress(progress).onText(text=>{live=text;render();}).onLine(append).onError(fail);
-  if($('language').value!=='en') instance.modelsFrom(modelUrls());
   try {await instance.load();} catch(error){instance.close();throw error;}
   mic=instance;modelKey=key();return mic;
 }
@@ -108,9 +88,7 @@ $('transcribeFile').addEventListener('click',async()=>{
     mic?.close();mic=null;
     loading.setStatus('Loading model…');
     const options={modelArch:ModelArch[$('model').value],onProgress:(loaded,total,file)=>progress(total?loaded/total:0,file,{loaded,total})};
-    batch=$('language').value==='en'
-      ? await Transcriber.load({...options,language:'en'})
-      : await Transcriber.loadFromUrls(modelUrls(),options);
+    batch=await Transcriber.load({...options,language:$('language').value});
     loading.done();loading.setStatus('Decoding audio…');
     const {audio,sampleRate}=await decodeAudioFile(file);
     loading.setStatus('Transcribing…');
@@ -130,7 +108,7 @@ $('save').addEventListener('click',()=>{
 });
 updateModels();
 try{
-  ({MicTranscriber,Transcriber,ModelArch}=await import(new URLSearchParams(location.search).get('wasm') === 'local' ? './wasm/dist/index.js' : 'https://cdn.jsdelivr.net/npm/@moonshine-ai/moonshine-wasm@0.1.6/dist/index.js'));
+  ({MicTranscriber,Transcriber,ModelArch}=await import('./wasm/dist/index.js'));
   loading.setStatus('Ready to load model','ready');
-}catch(error){fail(error);}
+}catch(error){loading.done();loading.setStatus('Local WASM runtime unavailable: '+describeError(error)+'. Run install-wasm.sh and reload.','error');}
 controls();
