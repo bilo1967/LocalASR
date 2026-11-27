@@ -62,3 +62,44 @@
 }
 .theme-toggle input:checked { background: var(--ms-accent-a); border-color: var(--ms-accent-a); }
 .theme-toggle input:checked::before { left: auto; right: 0.18rem; background: white; }
+
+
+/* Two-column workspace, with a wider transcription area. */
+.ms-shell { width: min(100% - 2rem, 84rem); }
+.ms-hero { padding: 1.6rem 0 1.25rem; }
+.ms-main { padding-bottom: 1.5rem; }
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+    gap: 1rem;
+}
+.workspace > .ms-card { min-width: 0; padding: 1.25rem; }
+.model-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.65rem;
+    margin-bottom: 0.8rem;
+}
+.device-control { grid-column: 1 / -1; }
+.model-controls select { min-width: 0; max-width: 100%; }
+.transcription-panel .ms-mic { width: 3.75rem; height: 3.75rem; }
+.transcription-panel .ms-mic-row { gap: 0.85rem; }
+.transcription-panel .ms-status { margin: 0.2rem 0 0; }
+.transcription-panel .ms-loading:not(.is-open) { display: none; }
+.transcription-panel .ms-loading-note:empty,
+.transcription-panel .ms-loading__detail:empty { display: none; }
+.transcript-actions { border-top: 1px solid var(--ms-line); padding-top: 0.8rem; margin-top: 0.8rem; }
+.transcript-actions .ms-muted { margin-bottom: 0; font-size: 0.85rem; }
+.bias-panel .ms-textarea { margin-top: 0.25rem; }
+.bias-panel #context { min-height: 12rem; }
+.bias-panel #keyterms { min-height: 9rem; }
+.bias-panel #maxTerms { margin-top: 0.25rem; }
+:root:not([data-theme="dark"]) .ms-textarea { background: #fff; }
+.ms-main > footer { margin-top: 1.25rem; }
+@media (max-width: 760px) {
+    .workspace { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+    .model-controls { grid-template-columns: minmax(0, 1fr); }
+}

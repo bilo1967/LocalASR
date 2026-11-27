@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="./assets/theme.css" />
     <style>
       #transcript {
-        margin-top: 1.5rem;
+        margin-top: 0.65rem;
         padding: 1.15rem 1.25rem;
         min-height: 9rem;
         border: 1px solid var(--ms-line);
@@ -83,12 +83,14 @@
         <p>Speech recognition runs locally in your browser. No audio is uploaded.</p>
       </header>
 
-      <section class="ms-card">
-        <div class="ms-row" style="margin-bottom:1rem;gap:1rem;flex-wrap:wrap">
-<label>Language <select class="ms-input" id="language"></select></label>
-<label>Model <select class="ms-input" id="model"></select></label>
-<label>Microphone <select class="ms-input" id="device"></select></label>
-</div><div class="ms-mic-row">
+      <div class="workspace">
+        <section class="ms-card transcription-panel">
+        <div class="model-controls">
+          <label>Language <select class="ms-input" id="language"></select></label>
+          <label>Model <select class="ms-input" id="model"></select></label>
+          <label class="device-control">Microphone <select class="ms-input" id="device"></select></label>
+        </div>
+        <div class="ms-mic-row">
           <button disabled id="toggle" class="ms-mic" type="button" aria-label="Start listening">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -117,10 +119,21 @@
         <p class="latency-note">
           Live phrases are provisional. Latency badges are reported by the recognition engine.
         </p>
-      </section>
 
-      <details class="ms-card ms-section" id="biasPanel">
-        <summary style="cursor:pointer;font-weight:600">Terminology and context</summary>
+        <div class="transcript-actions">
+          <div class="ms-row" style="flex-wrap:wrap">
+            <input id="audioFile" class="ms-input" type="file" accept="audio/*,.wav">
+            <button id="transcribeFile" class="ms-btn">Transcribe file</button>
+            <button id="copy" class="ms-btn">Copy</button>
+            <button id="save" class="ms-btn">Save TXT</button>
+            <button id="clear" class="ms-btn">Clear</button>
+          </div>
+          <p class="ms-muted" id="modeNote"></p>
+        </div>
+        </section>
+
+        <section class="ms-card bias-panel" id="biasPanel">
+        <h2 class="ms-card__title">Terminology and context</h2>
         <p class="ms-card__hint" style="margin-top:0.75rem">Optional recognition hints. Use the same language as the speech. Hints favor terms but do not guarantee their recognition.</p>
         <label for="biasMode">Recognition hints</label>
         <select class="ms-input" id="biasMode">
@@ -142,18 +155,8 @@
           <button class="ms-btn" id="applyBias" type="button" disabled>Apply while listening</button>
           <span class="ms-muted" id="biasStatus" role="status">Applied automatically at the start of transcription.</span>
         </div>
-      </details>
-
-      <section class="ms-card ms-section">
-        <div class="ms-row" style="flex-wrap:wrap">
-          <input id="audioFile" class="ms-input" type="file" accept="audio/*,.wav">
-          <button id="transcribeFile" class="ms-btn">Transcribe file</button>
-          <button id="copy" class="ms-btn">Copy</button>
-          <button id="save" class="ms-btn">Save TXT</button>
-          <button id="clear" class="ms-btn">Clear</button>
-        </div>
-        <p class="ms-muted" id="modeNote"></p>
-      </section>
+        </section>
+      </div>
       <footer class="ms-section ms-muted"><a href="https://github.com/moonshine-ai/moonshine">Powered by Moonshine AI</a> · <a href="./LICENSE">License</a></footer>
     </main>
 
