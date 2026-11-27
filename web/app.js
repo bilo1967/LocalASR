@@ -103,6 +103,8 @@ function render(){
     root.append(row);
   }
   if(!root.childNodes.length) root.textContent='Your words will appear here.';
+  // Follow the latest recognized phrase without scrolling the page itself.
+  root.scrollTop=root.scrollHeight;
 }
 function append(line){lines.push({text:line.text,latency:line.lastTranscriptionLatencyMs});live='';render();}
 function progress(fraction,file,detail){loading.onProgress(fraction,file,detail);}

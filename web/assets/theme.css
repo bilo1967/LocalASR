@@ -103,3 +103,65 @@
 @media (max-width: 420px) {
     .model-controls { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* Keep growing content inside the viewport rather than expanding the page. */
+#transcript {
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    scrollbar-gutter: stable;
+}
+.bias-panel #keyterms,
+.bias-panel #context {
+    resize: none;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+}
+@media (min-width: 761px) and (min-height: 580px) {
+    .ms-main {
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 0.75rem;
+    }
+    .ms-hero, .ms-main > footer { flex: none; }
+    .workspace {
+        flex: 1 1 0;
+        min-height: 0;
+        align-items: stretch;
+    }
+    .workspace > .ms-card {
+        min-height: 0;
+        max-height: 100%;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+    }
+    .transcription-panel > :not(#transcript),
+    .bias-panel > :not(#termsField):not(#contextField) { flex: none; }
+    #transcript {
+        flex: 1 1 0;
+        min-height: 4rem;
+    }
+    .bias-panel #termsField:not([hidden]),
+    .bias-panel #contextField:not([hidden]) {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 0;
+        min-height: 6rem;
+    }
+    .bias-panel #termsField > :not(textarea),
+    .bias-panel #contextField > :not(textarea) { flex: none; }
+    .bias-panel #keyterms, .bias-panel #context {
+        flex: 1 1 0;
+        min-height: 3rem;
+        max-height: 100%;
+    }
+    .ms-main > footer { margin-top: 0.65rem; }
+}
+/* On small screens keep controls accessible with normal page scrolling. */
+@media (max-width: 760px), (max-height: 579px) {
+    #transcript { max-height: 45vh; }
+    .bias-panel #keyterms, .bias-panel #context { max-height: 35vh; min-height: 5rem; }
+}
