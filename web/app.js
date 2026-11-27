@@ -31,6 +31,43 @@ function updateModels(){
 }
 function streaming(){return $('model').value.endsWith('Streaming');}
 function key(){return $('language').value+':'+$('model').value;}
+// Read one biasing mode at a time: Moonshine replaces, rather than merges, hints.
+function biasSettings(){
+  if(!streaming()||$('biasMode').value==='none') return {mode:'none'};
+  if($('biasMode').value==='terms'){
+    const terms=[...new Set($('keyterms').value.split(/[\\r\\n,]+/).map(term=>term.trim()).filter(Boolean))];
+    return {mode:terms.length?'terms':'none',terms};
+  }
+  const context=$('context').value.trim();
+  const maxTerms=$('maxTerms').valueAsNumber;
+  if(context&&(!Number.isInteger(maxTerms)||maxTerms<1||maxTerms>200))
+    throw new Error('Maximum extracted terms must be an integer from 1 to 200.');
+  return {mode:context?'context':'none',context,maxTerms};
+}
+
+// Both MicTranscriber and Transcriber expose these methods after loading.
+function applyBias(target){
+  if(!streaming()) return;
+  const settings=biasSettings();
+  if(settings.mode==='context') target.setContext(settings.context,settings.maxTerms);
+  else if(settings.mode==='terms') target.setKeyterms(settings.terms);
+  else target.setKeyterms([]);
+  $('biasStatus').textContent=settings.mode==='terms'
+    ? settings.terms.length+' keyterms applied.'
+    : settings.mode==='context'?'Context applied (up to '+settings.maxTerms+' terms).':'Recognition hints disabled.';
+}
+
+function biasControls(){
+  const available=streaming();
+  const mode=$('biasMode').value;
+  $('termsField').hidden=mode!=='terms';
+  $('contextField').hidden=mode!=='context';
+  for(const id of ['biasMode','keyterms','context','maxTerms']) $(id).disabled=busy||!available;
+  $('applyBias').disabled=busy||!running||!available;
+  if(!available) $('biasStatus').textContent='Recognition hints require a streaming model.';
+  else if(!running) $('biasStatus').textContent='Applied automatically at the start of transcription.';
+}
+
 function controls(){
   for(const id of ['language','model','device','audioFile','transcribeFile','clear']) $(id).disabled=busy||running;
   $('toggle').disabled=!MicTranscriber||busy||!streaming();
@@ -38,6 +75,7 @@ function controls(){
   $('micLabel').textContent=running?'Stop listening':'Start listening';
   $('toggle').classList.toggle('is-live',running);
   $('toggle').setAttribute('aria-label', $('micLabel').textContent);
+  biasControls();
   $('modeNote').textContent=streaming()?'Streaming model: microphone or audio file.':'Legacy model: audio file only. Moonshine Community License applies.';
 }
 
@@ -74,7 +112,7 @@ $('toggle').addEventListener('click',async()=>{
     else{
       loading.setStatus('Loading model…');
       const instance=await getMic();
-      loading.done();instance.audioConstraints(await audioConstraints());
+      loading.done();applyBias(instance);instance.audioConstraints(await audioConstraints());
       await instance.start();running=true;loading.setStatus('Listening','ready');void picker.refresh();
     }
   }catch(error){try{await mic?.stop();}catch{} mic?.close();mic=null;running=false;fail(error);}
@@ -89,7 +127,7 @@ $('transcribeFile').addEventListener('click',async()=>{
     loading.setStatus('Loading model…');
     const options={modelArch:ModelArch[$('model').value],onProgress:(loaded,total,file)=>progress(total?loaded/total:0,file,{loaded,total})};
     batch=await Transcriber.load({...options,language:$('language').value});
-    loading.done();loading.setStatus('Decoding audio…');
+    loading.done();applyBias(batch);loading.setStatus('Decoding audio…');
     const {audio,sampleRate}=await decodeAudioFile(file);
     loading.setStatus('Transcribing…');
     await new Promise(resolve=>setTimeout(resolve,50));
@@ -98,6 +136,20 @@ $('transcribeFile').addEventListener('click',async()=>{
     loading.setStatus('Done – '+lines.length+' lines','ready');
   }catch(error){fail(error);}finally{batch?.close();busy=false;controls();}
 });
+$('biasMode').addEventListener('change',()=>{
+  biasControls();
+  if(running) $('biasStatus').textContent='Changes pending. Apply while listening to update hints.';
+});
+for(const id of ['keyterms','context','maxTerms']) $(id).addEventListener('input',()=>{
+  if(running) $('biasStatus').textContent='Changes pending. Apply while listening to update hints.';
+});
+$('applyBias').addEventListener('click',()=>{
+  if(!running||!mic||busy) return;
+  try{applyBias(mic);}catch(error){
+    $('biasStatus').textContent='Could not apply hints: '+describeError(error);
+  }
+});
+$('model').addEventListener('change',controls);
 $('language').addEventListener('change',updateModels);
 $('clear').addEventListener('click',()=>{lines=[];live='';render();});
 const finalText=()=>lines.map(line=>line.text).join('\n');

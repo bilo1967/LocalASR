@@ -119,6 +119,31 @@
         </p>
       </section>
 
+      <details class="ms-card ms-section" id="biasPanel">
+        <summary style="cursor:pointer;font-weight:600">Terminology and context</summary>
+        <p class="ms-card__hint" style="margin-top:0.75rem">Optional recognition hints. Use the same language as the speech. Hints favor terms but do not guarantee their recognition.</p>
+        <label for="biasMode">Recognition hints</label>
+        <select class="ms-input" id="biasMode">
+          <option value="none">None</option>
+          <option value="terms">Keyterms</option>
+          <option value="context">Context</option>
+        </select>
+        <div id="termsField" hidden style="margin-top:0.75rem">
+          <label for="keyterms">Keyterms (one per line or comma-separated)</label>
+          <textarea class="ms-textarea" id="keyterms" rows="4" dir="auto" placeholder="Names, technical terms, acronyms…"></textarea>
+        </div>
+        <div id="contextField" hidden style="margin-top:0.75rem">
+          <label for="context">Context (agenda, abstract, document excerpt…)</label>
+          <textarea class="ms-textarea" id="context" rows="5" dir="auto" placeholder="Paste relevant background text here…"></textarea>
+          <label for="maxTerms">Maximum extracted terms</label>
+          <input class="ms-input" id="maxTerms" type="number" min="1" max="200" step="1" value="50" style="max-width:8rem">
+        </div>
+        <div class="ms-row" style="margin-top:0.75rem;flex-wrap:wrap">
+          <button class="ms-btn" id="applyBias" type="button" disabled>Apply while listening</button>
+          <span class="ms-muted" id="biasStatus" role="status">Applied automatically at the start of transcription.</span>
+        </div>
+      </details>
+
       <section class="ms-card ms-section">
         <div class="ms-row" style="flex-wrap:wrap">
           <input id="audioFile" class="ms-input" type="file" accept="audio/*,.wav">

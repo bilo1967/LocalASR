@@ -17,3 +17,7 @@ The npm runtime is no longer used because its catalog and loader rejected curren
 Model weights download on demand from the upstream CDN; audio inference stays local. Korean and Ukrainian are file-only legacy Community License models. Other listed models are streaming MIT models.
 
 Microphone access requires HTTPS or localhost. The included .htaccess sets COOP and COEP, required for threaded WASM (Apache mod_headers and AllowOverride FileInfo required). File transcription is synchronous and may temporarily block the UI for long files.
+
+## Recognition hints
+
+Expand Terminology and context to select None, Keyterms (one per line or comma-separated), or Context (background text, with a configurable extraction limit, default 50). The two modes are mutually exclusive because the native API replaces the previous bias list. Hints are applied after model load for microphone and file transcription. During microphone capture, edit the hints and click Apply while listening; None clears them. Hints are not persisted or uploaded. Legacy non-streaming models do not support biasing. The implementation uses the official v0.1.6 WASM methods setKeyterms and setContext; actual recognition improvements and multilingual tokenizer behavior need browser testing.
