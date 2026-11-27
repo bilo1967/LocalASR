@@ -130,7 +130,7 @@ $('save').addEventListener('click',()=>{
 });
 updateModels();
 try{
-  ({MicTranscriber,Transcriber,ModelArch}=await import('https://cdn.jsdelivr.net/npm/@moonshine-ai/moonshine-wasm@0.1.6/dist/index.js'));
+  ({MicTranscriber,Transcriber,ModelArch}=await import(new URLSearchParams(location.search).get('wasm') === 'local' ? './wasm/dist/index.js' : 'https://cdn.jsdelivr.net/npm/@moonshine-ai/moonshine-wasm@0.1.6/dist/index.js'));
   loading.setStatus('Ready to load model','ready');
 }catch(error){fail(error);}
 controls();
