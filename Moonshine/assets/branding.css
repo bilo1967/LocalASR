@@ -1,0 +1,8 @@
+.engine-heading { display:flex; align-items:center; gap:.65rem; min-width:0; }
+.engine-logo { width:44px; height:44px; flex:none; object-fit:contain; border-radius:.4rem; background:#fff; }
+.engine-card .engine-logo { width:64px; height:64px; }
+.engine-card h2 { margin:0; font-size:1.45rem; }
+.engine-card p { margin:.8rem 0; }
+.engine-links { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem 1rem; margin-top:1rem; }
+.engine-languages { color:var(--ms-muted); font-size:.92rem; }
+@media(max-width:480px){ .engine-logo {width:34px;height:34px;} }

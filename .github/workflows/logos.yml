@@ -1,0 +1,23 @@
+name: Vendor logos
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/logos.yml']
+permissions:
+  contents: write
+jobs:
+  logos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p assets
+          curl -fL --retry 3 'https://avatars.githubusercontent.com/u/98664891?s=200&v=4' -o assets/moonshine.png
+          curl -fL --retry 3 'https://avatars.githubusercontent.com/u/231460289?s=200&v=4' -o assets/kroko.png
+          cp assets/moonshine.png Moonshine/assets/logo.png
+          cp assets/kroko.png Kroko/assets/logo.png
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/moonshine.png assets/kroko.png Moonshine/assets/logo.png Kroko/assets/logo.png
+          git diff --cached --quiet || (git commit -m 'Vendor upstream engine logos' && git push origin HEAD:main)

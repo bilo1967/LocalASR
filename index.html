@@ -1,1 +1,38 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LocalASR</title><script src="./Moonshine/theme.js"></script><link rel="stylesheet" href="./Moonshine/assets/moonshine.css"><link rel="stylesheet" href="./Moonshine/assets/theme.css"></head><body><main class="ms-shell"><header class="ms-hero"><div class="heading-row"><h1>LocalASR</h1><label class="theme-toggle"><input type="checkbox" id="darkTheme" role="switch"> Dark mode</label></div><p>Local speech recognition experiments</p></header><div class="workspace"><section class="ms-card"><h2>Moonshine AI</h2><p>Multilingual streaming transcription and terminology hints.</p><a class="ms-btn" href="./Moonshine/">Open demo</a></section><section class="ms-card"><h2>Kroko ASR</h2><p>Community streaming models, including Italian.</p><a class="ms-btn" href="./Kroko/">Open demo</a></section></div></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LocalASR</title>
+  <script src="./Moonshine/theme.js"></script>
+  <link rel="stylesheet" href="./Moonshine/assets/moonshine.css">
+  <link rel="stylesheet" href="./Moonshine/assets/theme.css">
+  <link rel="stylesheet" href="./assets/branding.css">
+  <script type="module" src="./assets/catalog.js"></script>
+</head>
+<body>
+  <main class="ms-shell">
+    <header class="ms-hero">
+      <div class="heading-row">
+        <h1>LocalASR</h1>
+        <label class="theme-toggle"><input type="checkbox" id="darkTheme" role="switch"> Dark mode</label>
+      </div>
+      <p>Local speech recognition experiments</p>
+    </header>
+    <div class="workspace" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+      <section class="ms-card engine-card">
+        <div class="engine-heading"><img class="engine-logo" src="./assets/moonshine.png" alt="" width="64" height="64"><h2>Moonshine AI</h2></div>
+        <p>Multilingual streaming transcription and terminology hints.</p>
+        <p class="engine-languages"><strong>Languages:</strong> Arabic, English, German, Japanese, Mandarin, Spanish, Tagalog, Vietnamese. Korean and Ukrainian (audio files only).</p>
+        <div class="engine-links"><a class="ms-btn" href="./Moonshine/">Open demo</a><a href="https://www.moonshine.ai/" target="_blank" rel="noopener noreferrer">Website</a><a href="https://github.com/moonshine-ai/moonshine" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      </section>
+      <section class="ms-card engine-card">
+        <div class="engine-heading"><img class="engine-logo" src="./assets/kroko.png" alt="" width="64" height="64"><h2>Kroko ASR</h2></div>
+        <p>Community and experimental Pro streaming transcription.</p>
+        <p class="engine-languages"><strong>Languages:</strong> <span id="krokoLanguages">Italian; additional languages in the live catalog.</span></p>
+        <div class="engine-links"><a class="ms-btn" href="./Kroko/">Open demo</a><a href="https://kroko.ai/" target="_blank" rel="noopener noreferrer">Website</a><a href="https://github.com/kroko-ai" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
