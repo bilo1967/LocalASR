@@ -35,7 +35,7 @@ function key(){return $('language').value+':'+$('model').value;}
 function biasSettings(){
   if(!streaming()||$('biasMode').value==='none') return {mode:'none'};
   if($('biasMode').value==='terms'){
-    const terms=[...new Set($('keyterms').value.split(/[\\r\\n,]+/).map(term=>term.trim()).filter(Boolean))];
+    const terms=[...new Set($('keyterms').value.split(/[\r\n,]+/).map(term=>term.trim()).filter(Boolean))];
     return {mode:terms.length?'terms':'none',terms};
   }
   const context=$('context').value.trim();
@@ -49,9 +49,17 @@ function biasSettings(){
 function applyBias(target){
   if(!streaming()) return;
   const settings=biasSettings();
-  if(settings.mode==='context') target.setContext(settings.context,settings.maxTerms);
-  else if(settings.mode==='terms') target.setKeyterms(settings.terms);
-  else target.setKeyterms([]);
+  try {
+    if(settings.mode==='context') target.setContext(settings.context,settings.maxTerms);
+    else if(settings.mode==='terms') target.setKeyterms(settings.terms);
+    else target.setKeyterms([]);
+  } catch(error) {
+    // Native setKeyterms can leave a partially populated bias list on failure.
+    // Clear it before continuing without hints; propagate a failed reset.
+    target.setKeyterms([]);
+    $('biasStatus').textContent='Recognition hints rejected by this model; continuing without hints. '+describeError(error);
+    return;
+  }
   $('biasStatus').textContent=settings.mode==='terms'
     ? settings.terms.length+' keyterms applied.'
     : settings.mode==='context'?'Context applied (up to '+settings.maxTerms+' terms).':'Recognition hints disabled.';
@@ -65,7 +73,7 @@ function biasControls(){
   for(const id of ['biasMode','keyterms','context','maxTerms']) $(id).disabled=busy||!available;
   $('applyBias').disabled=busy||!running||!available;
   if(!available) $('biasStatus').textContent='Recognition hints require a streaming model.';
-  else if(!running) $('biasStatus').textContent='Applied automatically at the start of transcription.';
+  else if(!running && !busy && !$('biasStatus').textContent.startsWith('Recognition hints rejected')) $('biasStatus').textContent='Applied automatically at the start of transcription.';
 }
 
 function controls(){
@@ -150,7 +158,11 @@ $('applyBias').addEventListener('click',()=>{
   }
 });
 $('model').addEventListener('change',controls);
-$('language').addEventListener('change',updateModels);
+$('language').addEventListener('change',()=>{
+  $('biasStatus').textContent='Check that the recognition hints match the selected language.';
+  updateModels();
+  if(streaming()) $('biasStatus').textContent='Check that the recognition hints match the selected language.';
+});
 $('clear').addEventListener('click',()=>{lines=[];live='';render();});
 const finalText=()=>lines.map(line=>line.text).join('\n');
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(finalText());}catch(error){fail(error);}});
