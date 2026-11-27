@@ -1,5 +1,13 @@
 # Kroko ASR browser experiment
 
-Uses the official KrokoWorker SDK from [the upstream WASM demo](https://huggingface.co/spaces/Banafo/Kroko-Streaming-ASR-Wasm), Community models only. The public model catalog is fetched at startup; inference runs in a local worker. Model assets are cached in Cache Storage. No audio is uploaded. HTTPS is required.
+Uses the official KrokoWorker SDK from the [upstream WASM demo](https://huggingface.co/spaces/Banafo/Kroko-Streaming-ASR-Wasm). Inference runs in a local worker; no audio is uploaded. HTTPS is required.
 
-Run `sh install-wasm.sh` in this directory, then open index.html through your HTTPS server. The SDK is downloaded rather than committed. Community models are CC BY-SA; see [model repository](https://huggingface.co/Banafo/Kroko-ASR) and [engine](https://github.com/kroko-ai/kroko-onnx). Pro models and terminology biasing are not enabled. Browser testing is required.
+The runtime is vendored by GitHub Actions; alternatively run `sh install-wasm.sh`.
+
+Community models are CC BY-SA and cached locally. Italian is preferred by default.
+
+## Experimental Pro mode
+
+Select Pro in the right column and enter your own Kroko on-premise license key. The browser requests a licensed model URL directly from Kroko's public model API using the same model_id/license query parameters as the official WASM example. No key is saved by the application or sent to the hosting server. Kroko receives the key; its service and browser developer tools can see the licensing request. Pro assets are staged temporarily in the SDK cache and removed after recognizer initialization. The licensed browser payload must be compatible with the upstream WASM example's four-block model format. Encrypted/native-only payloads are not supported. No license checks are bypassed. A valid key and applicable browser-use rights are required; see [Kroko licensing](https://docs.kroko.ai/on-premise/). Pro mode requires actual browser testing with an authorized key.
+
+Terminology biasing is not yet exposed.

@@ -130,7 +130,17 @@
 
         <section class="ms-card bias-panel" id="biasPanel">
           <h2 class="ms-card__title">Recognition settings</h2>
-          <p class="ms-muted">Community streaming models. Terminology biasing is not yet exposed.</p>
+          <label for="modelType">Model edition</label>
+          <select id="modelType" class="ms-input">
+            <option value="free">Community</option>
+            <option value="pro">Pro</option>
+          </select>
+          <div id="licenseField" hidden style="margin-top:0.75rem">
+            <label for="licenseKey">Personal Kroko license key</label>
+            <input id="licenseKey" class="ms-input" type="password" autocomplete="off" spellcheck="false" placeholder="Enter license key">
+            <p class="ms-muted" style="font-size:0.85rem">Sent directly to Kroko for model authorization. Not saved by this app.</p>
+            <a href="https://app.kroko.ai/on-premise" target="_blank" rel="noopener noreferrer">Get a license key</a>
+          </div>
           <p class="ms-muted" id="modelInfo"></p>
         </section>
       </div>
