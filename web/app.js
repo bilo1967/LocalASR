@@ -18,7 +18,7 @@ const catalog = {
   uk:['Ukrainian (legacy)','Base']
 };
 let MicTranscriber, Transcriber, ModelArch;
-let mic=null, modelKey='', busy=false, running=false, live='', lines=[];
+let mic=null, micModel=null, modelKey='', busy=false, running=false, live='', lines=[];
 const picker=mountDevicePicker($('device'));
 
 for(const [code,[name]] of Object.entries(catalog)) $('language').add(new Option(name,code));
@@ -30,7 +30,12 @@ function updateModels(){
   controls();
 }
 function streaming(){return $('model').value.endsWith('Streaming');}
-function key(){return $('language').value+':'+$('model').value;}
+function boost(){return $('keytermBoost').valueAsNumber;}
+function key(){return $('language').value+':'+$('model').value+':'+boost();}
+function releaseMic(){
+  mic?.close();mic=null;
+  micModel?.close();micModel=null;modelKey='';
+}
 // Read one biasing mode at a time: Moonshine replaces, rather than merges, hints.
 function biasSettings(){
   if(!streaming()||$('biasMode').value==='none') return {mode:'none'};
@@ -72,6 +77,7 @@ function biasControls(){
   $('contextField').hidden=mode!=='context';
   for(const id of ['biasMode','keyterms','context','maxTerms']) $(id).disabled=busy||!available;
   $('applyBias').disabled=busy||!running||!available;
+  $('keytermBoost').disabled=busy||running||!available||mode==='none';
   if(!available) $('biasStatus').textContent='Recognition hints require a streaming model.';
   else if(!running && !busy && !$('biasStatus').textContent.startsWith('Recognition hints rejected')) $('biasStatus').textContent='Applied automatically at the start of transcription.';
 }
@@ -105,11 +111,12 @@ function fail(error){loading.done();loading.setStatus(describeError(error),'erro
 // Load only the selected model, on demand; release a previously selected model.
 async function getMic(){
   if(mic&&modelKey===key()) return mic;
-  mic?.close();mic=null;
+  releaseMic();
+  const model=await Transcriber.load({language:$('language').value,modelArch:ModelArch[$('model').value],options:{keyterm_boost:String(boost())},onProgress:(loaded,total,file)=>progress(total?loaded/total:0,file,{loaded,total})});
   const instance=new MicTranscriber().language($('language').value).modelArch(ModelArch[$('model').value])
     .onProgress(progress).onText(text=>{live=text;render();}).onLine(append).onError(fail);
-  try {await instance.load();} catch(error){instance.close();throw error;}
-  mic=instance;modelKey=key();return mic;
+  try {instance.useTranscriber(model);await instance.load();} catch(error){instance.close();model.close();throw error;}
+  mic=instance;micModel=model;modelKey=key();return mic;
 }
 
 // Serialize start/stop and file operations to avoid simultaneous model loads.
@@ -123,7 +130,7 @@ $('toggle').addEventListener('click',async()=>{
       loading.done();applyBias(instance);instance.audioConstraints(await audioConstraints());
       await instance.start();running=true;loading.setStatus('Listening','ready');void picker.refresh();
     }
-  }catch(error){try{await mic?.stop();}catch{} mic?.close();mic=null;running=false;fail(error);}
+  }catch(error){try{await mic?.stop();}catch{} releaseMic();running=false;fail(error);}
   finally{busy=false;controls();}
 });
 
@@ -131,10 +138,10 @@ $('transcribeFile').addEventListener('click',async()=>{
   const file=$('audioFile').files[0];if(!file){loading.setStatus('Choose an audio file','error');return;}
   busy=true;controls();let batch;
   try{
-    mic?.close();mic=null;
+    releaseMic();
     loading.setStatus('Loading model…');
     const options={modelArch:ModelArch[$('model').value],onProgress:(loaded,total,file)=>progress(total?loaded/total:0,file,{loaded,total})};
-    batch=await Transcriber.load({...options,language:$('language').value});
+    batch=await Transcriber.load({...options,language:$('language').value,...(streaming()?{options:{keyterm_boost:String(boost())}}:{})});
     loading.done();applyBias(batch);loading.setStatus('Decoding audio…');
     const {audio,sampleRate}=await decodeAudioFile(file);
     loading.setStatus('Transcribing…');
@@ -144,6 +151,7 @@ $('transcribeFile').addEventListener('click',async()=>{
     loading.setStatus('Done – '+lines.length+' lines','ready');
   }catch(error){fail(error);}finally{batch?.close();busy=false;controls();}
 });
+$('keytermBoost').addEventListener('input',()=>{$('boostValue').textContent=boost().toFixed(1);});
 $('biasMode').addEventListener('change',()=>{
   biasControls();
   if(running) $('biasStatus').textContent='Changes pending. Apply while listening to update hints.';

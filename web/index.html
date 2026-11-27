@@ -141,6 +141,12 @@
           <option value="terms">Keyterms</option>
           <option value="context">Context</option>
         </select>
+        <div style="margin-top:0.75rem">
+          <label for="keytermBoost">Keyterm boost: <output id="boostValue" for="keytermBoost">2.0</output></label>
+          <input id="keytermBoost" type="range" min="0" max="10" step="0.5" value="2" style="display:block;width:100%;accent-color:var(--ms-accent-a)">
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--ms-muted)"><span>0</span><span>10</span></div>
+          <p class="ms-card__hint">Default: 2.0. Stop listening to change the boost.</p>
+        </div>
         <div id="termsField" hidden style="margin-top:0.75rem">
           <label for="keyterms">Keyterms (one per line or comma-separated)</label>
           <textarea class="ms-textarea" id="keyterms" rows="4" dir="auto" placeholder="Names, technical terms, acronyms…"></textarea>
