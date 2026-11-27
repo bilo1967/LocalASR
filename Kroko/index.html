@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Live Transcription with Kroko ASR</title>
+    <meta
+      name="description"
+      content="Real-time speech recognition running entirely in your browser via WebAssembly. No API key, no account, no audio uploaded."
+    />
+    <meta property="og:title" content="Speech to Text | Kroko ASR" />
+    <meta
+      property="og:description"
+      content="Real-time speech recognition running entirely in your browser via WebAssembly."
+    />
+    <script src="./theme.js"></script>
+    <link rel="stylesheet" href="./assets/moonshine.css" />
+    <link rel="stylesheet" href="./assets/theme.css" />
+    <style>
+      #transcript {
+        margin-top: 0.65rem;
+        padding: 0.85rem 1rem;
+        min-height: 9rem;
+        border: 1px solid var(--ms-line);
+        border-radius: var(--ms-radius);
+        background: var(--transcript-bg);
+        font-size: 1.05rem;
+        line-height: 1.7;
+      }
+
+      #transcript:empty::before,
+      #transcript .placeholder {
+        color: var(--ms-faint);
+        font-size: 0.95rem;
+      }
+
+      .line {
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+        padding: 0.15rem 0;
+      }
+
+      .line__text {
+        flex: 1;
+        text-wrap: pretty;
+      }
+
+      /* The phrase currently being spoken, still being revised. */
+      .line--live .line__text {
+        color: var(--ms-muted);
+      }
+
+      .line__latency {
+        flex: none;
+        padding: 0.1rem 0.45rem;
+        border: 1px solid rgba(61, 220, 151, 0.3);
+        border-radius: 999px;
+        font-family: var(--ms-mono);
+        font-size: 0.7rem;
+        color: var(--ms-good);
+        background: rgba(61, 220, 151, 0.08);
+        white-space: nowrap;
+      }
+
+      .latency-note {
+        margin-top: 0.75rem;
+        font-size: 0.82rem;
+        color: var(--ms-faint);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="ms-shell ms-main">
+      <header class="ms-hero">
+        <div class="heading-row">
+          <h1 title="Speech recognition runs locally in your browser. No audio is uploaded.">Live Transcription with Kroko ASR</h1>
+          <label class="theme-toggle">
+            <input type="checkbox" id="darkTheme" role="switch">
+            <span>Dark mode</span>
+          </label>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <section class="ms-card transcription-panel">
+        <div class="model-controls">
+          <label>Language <select class="ms-input" id="language"></select></label>
+          <label>Model <select class="ms-input" id="model"></select></label>
+          <label class="device-control">Microphone <select class="ms-input" id="device"></select></label>
+        </div>
+        <div class="ms-mic-row">
+          <button disabled id="toggle" class="ms-mic" type="button" aria-label="Start listening">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z" />
+              <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+            </svg>
+          </button>
+          <div class="ms-mic-row__text">
+            <div class="ms-mic-row__label" id="micLabel">Start listening</div>
+            <p id="status" class="ms-status">Ready to load model</p>
+          </div>
+          
+        </div>
+
+        <div class="ms-loading">
+          <div class="ms-progress" id="progress">
+            <div class="ms-progress__bar"></div>
+          </div>
+          <p class="ms-loading__detail" id="loadingDetail"></p>
+          <p class="ms-loading-note" id="loadingNote"></p>
+        </div>
+
+        <div id="transcript" title="Live phrases are provisional. Latency badges are reported by the recognition engine." aria-live="polite" tabindex="0" aria-label="Transcription">
+          <span class="placeholder">Your words will appear here.</span>
+        </div>
+
+        <div class="transcript-actions">
+          <div class="ms-row" style="flex-wrap:wrap">
+            <input id="audioFile" class="ms-input" type="file" accept="audio/*,.wav">
+            <button id="transcribeFile" class="ms-btn">Transcribe file</button>
+            <button id="copy" class="ms-btn">Copy</button>
+            <button id="save" class="ms-btn">Save TXT</button>
+            <button id="clear" class="ms-btn">Clear</button>
+          </div>
+          <p class="ms-muted" id="modeNote"></p>
+        </div>
+        </section>
+
+        <section class="ms-card bias-panel" id="biasPanel">
+          <h2 class="ms-card__title">Recognition settings</h2>
+          <p class="ms-muted">Community streaming models. Terminology biasing is not yet exposed.</p>
+          <p class="ms-muted" id="modelInfo"></p>
+        </section>
+      </div>
+    </main>
+
+
+        <script type="module" src="./app.js"></script>
+  </body>
+</html>

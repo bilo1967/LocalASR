@@ -1,0 +1,182 @@
+/* Light is the default, independent of the operating system preference. */
+:root {
+    --transcript-bg: rgba(9, 11, 15, 0.5);
+}
+:root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --ms-bg: #f4f6f9;
+    --ms-surface: #ffffff;
+    --ms-surface-2: #edf2f7;
+    --ms-line: #dce2e9;
+    --ms-line-strong: #b8c3d0;
+    --ms-text: #202b3a;
+    --ms-muted: #526174;
+    --ms-faint: #606e80;
+    --ms-accent-a: #2563b5;
+    --ms-accent-b: #7650b5;
+    --ms-good: #167347;
+    --ms-warn: #8a5800;
+    --ms-bad: #b42318;
+    --ms-shadow: 0 4px 20px rgba(26, 42, 65, 0.06);
+    --transcript-bg: #f8fafc;
+}
+:root:not([data-theme="dark"]) body { background: var(--ms-bg); }
+:root:not([data-theme="dark"]) .ms-card { background: var(--ms-surface); }
+:root:not([data-theme="dark"]) .ms-input { background: #fff; }
+:root:not([data-theme="dark"]) .ms-btn,
+:root:not([data-theme="dark"]) .ms-mic { background: #f0f4f8; }
+:root:not([data-theme="dark"]) .ms-btn:hover:not(:disabled),
+:root:not([data-theme="dark"]) .ms-mic:hover:not(:disabled) { background: #e2eaf4; }
+:root:not([data-theme="dark"]) .ms-mic.is-live,
+:root:not([data-theme="dark"]) .ms-mic.is-live:hover:not(:disabled) {
+    background: var(--ms-accent-a);
+    color: #fff;
+}
+:root:not([data-theme="dark"]) .ms-progress { background: #e0e6ed; }
+
+.ms-hero { max-width: none; }
+.heading-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem 1rem; margin-bottom: 0.75rem; }
+.heading-row h1 { margin: 0; }
+.theme-toggle { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ms-muted); font-size: 0.875rem; cursor: pointer; white-space: nowrap; }
+.theme-toggle input {
+    appearance: none;
+    width: 2.35rem;
+    height: 1.3rem;
+    margin: 0;
+    border: 1px solid var(--ms-line-strong);
+    border-radius: 999px;
+    background: var(--ms-surface-2);
+    cursor: pointer;
+    position: relative;
+}
+.theme-toggle input::before {
+    content: "";
+    position: absolute;
+    width: 0.85rem;
+    height: 0.85rem;
+    top: 50%;
+    left: 0.18rem;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: var(--ms-muted);
+}
+.theme-toggle input:checked { background: var(--ms-accent-a); border-color: var(--ms-accent-a); }
+.theme-toggle input:checked::before { left: auto; right: 0.18rem; background: white; }
+
+
+/* Two-column workspace, with a wider transcription area. */
+.ms-shell { width: min(100% - 2rem, 84rem); }
+.ms-hero { padding: 1rem 0 1.25rem; }
+.ms-main { padding-bottom: 1.5rem; }
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+    gap: 1rem;
+}
+.workspace > .ms-card { min-width: 0; padding: 1rem; }
+.model-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.65rem;
+    margin-bottom: 0.8rem;
+}
+.device-control { grid-column: 1 / -1; }
+.model-controls select { min-width: 0; max-width: 100%; }
+.transcription-panel .ms-mic { width: 3.25rem; height: 3.25rem; }
+.transcription-panel .ms-mic svg { width: 1.7rem; height: 1.7rem; }
+.transcription-panel .ms-mic-row { gap: 0.85rem; }
+.transcription-panel .ms-status { margin: 0.2rem 0 0; }
+.transcription-panel .ms-loading:not(.is-open) { display: none; }
+.transcription-panel .ms-loading-note:empty,
+.transcription-panel .ms-loading__detail:empty { display: none; }
+.transcript-actions { border-top: 1px solid var(--ms-line); padding-top: 0.8rem; margin-top: 0.8rem; }
+.transcript-actions .ms-muted { margin-bottom: 0; font-size: 0.85rem; }
+.bias-panel .ms-textarea { margin-top: 0.25rem; }
+.bias-panel #context { min-height: 12rem; }
+.bias-panel #keyterms { min-height: 9rem; }
+.bias-panel #maxTerms { margin-top: 0.25rem; }
+:root:not([data-theme="dark"]) .ms-textarea { background: #fff; }
+.ms-main > footer { margin-top: 1.25rem; }
+@media (max-width: 760px) {
+    .workspace { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+    .model-controls { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* Keep growing content inside the viewport rather than expanding the page. */
+#transcript {
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    scrollbar-gutter: stable;
+}
+.bias-panel #keyterms,
+.bias-panel #context {
+    resize: none;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+}
+@media (min-width: 761px) and (min-height: 580px) {
+    .ms-main {
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 0.75rem;
+    }
+    .ms-hero, .ms-main > footer { flex: none; }
+    .workspace {
+        flex: 1 1 0;
+        min-height: 0;
+        align-items: stretch;
+    }
+    .workspace > .ms-card {
+        min-height: 0;
+        max-height: 100%;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+    }
+    .transcription-panel > :not(#transcript),
+    .bias-panel > :not(#termsField):not(#contextField) { flex: none; }
+    #transcript {
+        flex: 1 1 0;
+        min-height: 4rem;
+    }
+    .bias-panel #termsField:not([hidden]),
+    .bias-panel #contextField:not([hidden]) {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 0;
+        min-height: 6rem;
+    }
+    .bias-panel #termsField > :not(textarea),
+    .bias-panel #contextField > :not(textarea) { flex: none; }
+    .bias-panel #keyterms, .bias-panel #context {
+        flex: 1 1 0;
+        min-height: 3rem;
+        max-height: 100%;
+    }
+    .ms-main > footer { margin-top: 0.65rem; }
+}
+/* On small screens keep controls accessible with normal page scrolling. */
+@media (max-width: 760px), (max-height: 579px) {
+    #transcript { max-height: 45vh; }
+    .bias-panel #keyterms, .bias-panel #context { max-height: 35vh; min-height: 5rem; }
+}
+
+
+/* Compact controls and header; keep the available height for text. */
+.ms-hero { padding: 0.8rem 0 0.85rem; }
+.heading-row { margin-bottom: 0; }
+.ms-hero h1 { font-size: clamp(1.55rem, 1.1rem + 1.5vw, 2.35rem); }
+.workspace .ms-input, .workspace .ms-select,
+.workspace .ms-textarea { padding: 0.4rem 0.6rem; }
+.workspace .ms-btn { padding: 0.4rem 0.8rem; }
+.model-controls { gap: 0.45rem; margin-bottom: 0.6rem; }
+.transcript-actions { padding-top: 0.6rem; margin-top: 0.6rem; }
+.bias-panel .ms-card__title { margin-bottom: 0.55rem; }
+#modeNote:empty, #biasStatus:empty { display: none; }
+#biasStatus { font-size: 0.85rem; overflow-wrap: anywhere; }
