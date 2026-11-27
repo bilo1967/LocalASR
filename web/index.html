@@ -13,7 +13,9 @@
       property="og:description"
       content="Real-time speech recognition running entirely in your browser via WebAssembly."
     />
+    <script src="./theme.js"></script>
     <link rel="stylesheet" href="./assets/moonshine.css" />
+    <link rel="stylesheet" href="./assets/theme.css" />
     <style>
       #transcript {
         margin-top: 1.5rem;
@@ -21,7 +23,7 @@
         min-height: 9rem;
         border: 1px solid var(--ms-line);
         border-radius: var(--ms-radius);
-        background: rgba(9, 11, 15, 0.5);
+        background: var(--transcript-bg);
         font-size: 1.05rem;
         line-height: 1.7;
       }
@@ -70,7 +72,16 @@
   </head>
   <body>
     <main class="ms-shell ms-main">
-      <header class="ms-hero"><span class="ms-eyebrow">Powered by Moonshine AI</span><h1>Live transcription</h1><p>Speech recognition runs locally in your browser. No audio is uploaded.</p></header>
+      <header class="ms-hero">
+        <div class="heading-row">
+          <h1>Live transcription</h1>
+          <label class="theme-toggle">
+            <input type="checkbox" id="darkTheme" role="switch">
+            <span>Dark mode</span>
+          </label>
+        </div>
+        <p>Speech recognition runs locally in your browser. No audio is uploaded.</p>
+      </header>
 
       <section class="ms-card">
         <div class="ms-row" style="margin-bottom:1rem;gap:1rem;flex-wrap:wrap">
@@ -118,7 +129,7 @@
         </div>
         <p class="ms-muted" id="modeNote"></p>
       </section>
-      <footer class="ms-section ms-muted"><a href="https://github.com/moonshine-ai/moonshine">Moonshine AI</a> · <a href="./LICENSE">License</a></footer>
+      <footer class="ms-section ms-muted"><a href="https://github.com/moonshine-ai/moonshine">Powered by Moonshine AI</a> · <a href="./LICENSE">License</a></footer>
     </main>
 
 

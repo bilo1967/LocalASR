@@ -1,0 +1,64 @@
+/* Light is the default, independent of the operating system preference. */
+:root {
+    --transcript-bg: rgba(9, 11, 15, 0.5);
+}
+:root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --ms-bg: #f4f6f9;
+    --ms-surface: #ffffff;
+    --ms-surface-2: #edf2f7;
+    --ms-line: #dce2e9;
+    --ms-line-strong: #b8c3d0;
+    --ms-text: #202b3a;
+    --ms-muted: #526174;
+    --ms-faint: #606e80;
+    --ms-accent-a: #2563b5;
+    --ms-accent-b: #7650b5;
+    --ms-good: #167347;
+    --ms-warn: #8a5800;
+    --ms-bad: #b42318;
+    --ms-shadow: 0 4px 20px rgba(26, 42, 65, 0.06);
+    --transcript-bg: #f8fafc;
+}
+:root:not([data-theme="dark"]) body { background: var(--ms-bg); }
+:root:not([data-theme="dark"]) .ms-card { background: var(--ms-surface); }
+:root:not([data-theme="dark"]) .ms-input { background: #fff; }
+:root:not([data-theme="dark"]) .ms-btn,
+:root:not([data-theme="dark"]) .ms-mic { background: #f0f4f8; }
+:root:not([data-theme="dark"]) .ms-btn:hover:not(:disabled),
+:root:not([data-theme="dark"]) .ms-mic:hover:not(:disabled) { background: #e2eaf4; }
+:root:not([data-theme="dark"]) .ms-mic.is-live,
+:root:not([data-theme="dark"]) .ms-mic.is-live:hover:not(:disabled) {
+    background: var(--ms-accent-a);
+    color: #fff;
+}
+:root:not([data-theme="dark"]) .ms-progress { background: #e0e6ed; }
+
+.ms-hero { max-width: none; }
+.heading-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem 1rem; margin-bottom: 0.75rem; }
+.heading-row h1 { margin: 0; }
+.theme-toggle { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ms-muted); font-size: 0.875rem; cursor: pointer; white-space: nowrap; }
+.theme-toggle input {
+    appearance: none;
+    width: 2.35rem;
+    height: 1.3rem;
+    margin: 0;
+    border: 1px solid var(--ms-line-strong);
+    border-radius: 999px;
+    background: var(--ms-surface-2);
+    cursor: pointer;
+    position: relative;
+}
+.theme-toggle input::before {
+    content: "";
+    position: absolute;
+    width: 0.85rem;
+    height: 0.85rem;
+    top: 50%;
+    left: 0.18rem;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: var(--ms-muted);
+}
+.theme-toggle input:checked { background: var(--ms-accent-a); border-color: var(--ms-accent-a); }
+.theme-toggle input:checked::before { left: auto; right: 0.18rem; background: white; }
