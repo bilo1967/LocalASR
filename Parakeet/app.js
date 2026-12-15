@@ -9,7 +9,7 @@ function controls(){
   for(const id of ['backend','device','audioFile','transcribeFile','clear']) $(id).disabled=busy||recording;
   $('toggle').disabled=busy;
   $('toggle').classList.toggle('is-live',recording);
-  $('micLabel').textContent=recording?'Stop recording':'Start recording';
+  $('micLabel').textContent=recording?'Stop recording and translate':'Start recording a clip';
   $('toggle').setAttribute('aria-label',$('micLabel').textContent);
 }
 function render(){
