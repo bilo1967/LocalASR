@@ -9,15 +9,23 @@
   <link rel="stylesheet" href="./Moonshine/assets/theme.css">
   <link rel="stylesheet" href="./assets/branding.css">
   <script type="module" src="./assets/catalog.js"></script>
+  <style>
+    .home-shell { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
+    .home-privacy { margin:.85rem 0 0; max-width:76ch; font-size:.92rem; color:var(--ms-muted); line-height:1.55; }
+    .home-footer { margin-top:auto; padding:2rem 0 1rem; text-align:center; font-size:.8rem; color:var(--ms-muted); line-height:1.7; overflow-wrap:anywhere; }
+    .home-footer a { display:inline; color:inherit; }
+    .home-footer svg { width:1em; height:1em; vertical-align:-.12em; margin-right:.25em; fill:currentColor; }
+  </style>
 </head>
 <body>
-  <main class="ms-shell">
+  <main class="ms-shell home-shell">
     <header class="ms-hero">
       <div class="heading-row">
         <h1>LocalASR</h1>
         <label class="theme-toggle"><input type="checkbox" id="darkTheme" role="switch"> Dark mode</label>
       </div>
       <p>Local speech recognition experiments</p>
+      <p class="home-privacy">Recording and speech recognition run entirely in your browser, on your own device. No audio or transcription data is uploaded or shared. An internet connection is needed to download the models and, for Kroko Pro, to validate your license.</p>
     </header>
     <div class="workspace" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
       <section class="ms-card engine-card">
@@ -39,6 +47,10 @@
         <div class="engine-links"><a class="ms-btn" href="./Parakeet/">Open demo</a><a href="https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3" target="_blank" rel="noopener noreferrer">Model</a><a href="https://github.com/ysdede/parakeet.js" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       </section>
     </div>
+    <footer class="home-footer">
+      University of Bologna, Department of Interpretation and Translation &mdash; Gabriele Carioli &mdash;
+      <a href="https://github.com/bilo1967/LocalASR" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>https://github.com/bilo1967/LocalASR</a>
+    </footer>
   </main>
 </body>
 </html>
