@@ -1,0 +1,15 @@
+{
+  "name": "localasr-parakeet",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "parakeet.js": "1.4.9",
+    "onnxruntime-web": "1.24.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
