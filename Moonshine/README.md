@@ -1,25 +1,39 @@
-# MoonshineTest Web
+# Moonshine AI browser demo
 
-Adapted from the [official STT example](https://github.com/moonshine-ai/moonshine/tree/main/examples/web/stt).
+Adapted from the [official STT example](https://github.com/moonshine-ai/moonshine/tree/main/examples/web/stt). Inference runs locally using the Moonshine WASM runtime.
 
-## Installation
+## Features
 
-From this directory, run:
+- Live microphone transcription with partial and finalized text, and reported line latency.
+- Audio file transcription.
+- Language and architecture selection.
+- Terminology and context hints for streaming models.
+- Microphone selection, clipboard copy and TXT export.
+
+Streaming languages: Arabic, English, German, Japanese, Mandarin, Spanish, Tagalog and Vietnamese. Korean and Ukrainian use legacy file-only models.
+
+## Deployment
+
+The official v0.1.6 runtime is included in `wasm/dist/` and maintained by GitHub Actions. To reinstall it manually:
 
 ```sh
 sh install-wasm.sh
 ```
 
-Publish this directory on an HTTPS virtual host. No build, npm or backend is required. The installer downloads the official GitHub release v0.1.6 runtime; the generated wasm directory is ignored by Git. If already installed from that release, no reinstall is needed. Open index.html normally, without query parameters.
-
-The npm runtime is no longer used because its catalog and loader rejected current multilingual models. The GitHub runtime successfully loaded German and Spanish using direct URLs in browser testing; this revision restores the built-in catalog for all languages to recover model size metadata and integrity checks where available. The restored catalog still needs browser validation.
-
-Model weights download on demand from the upstream CDN; audio inference stays local. Korean and Ukrainian are file-only legacy Community License models. Other listed models are streaming MIT models.
-
-Microphone access requires HTTPS or localhost. The included .htaccess sets COOP and COEP, required for threaded WASM (Apache mod_headers and AllowOverride FileInfo required). File transcription is synchronous and may temporarily block the UI for long files.
+Serve over HTTPS or localhost. The included .htaccess sets COOP and COEP for threaded WASM (Apache mod_headers and AllowOverride FileInfo required). Model weights download from the upstream provider and are cached locally. File transcription is synchronous and may temporarily block the interface.
 
 ## Recognition hints
 
-Expand Terminology and context to select None, Keyterms (one per line or comma-separated), or Context (background text, with a configurable extraction limit, default 50). The two modes are mutually exclusive because the native API replaces the previous bias list. Hints are applied after model load for microphone and file transcription. During microphone capture, edit the hints and click Apply while listening; None clears them. Hints are not persisted or uploaded. Legacy non-streaming models do not support biasing. The implementation uses the official v0.1.6 WASM methods setKeyterms and setContext; actual recognition improvements and multilingual tokenizer behavior need browser testing.
+Choose None, Keyterms (comma- or newline-separated), or Context (background text, with an extraction limit of 1–200 terms, default 50). Keyterms and Context are mutually exclusive because the native API replaces the previous bias list.
 
-The keyterm boost slider ranges from 0 to 10 in steps of 0.5 (default 2). It applies to both hint modes and both microphone and file recognition. Changing it requires stopping capture and reconstructing the transcriber; model assets can be reused from the browser cache. The microphone wrapper borrows the explicitly configured Transcriber, which the application releases separately.
+Hints apply to microphone and file transcription. While listening, edit the hints and click Apply to update them; None clears them. Hints are not persisted or uploaded. Legacy models do not support biasing.
+
+The keyterm boost ranges from 0 to 10 in steps of 0.5 (default 2). Changing it requires stopping capture and recreating the transcriber. The recognition effect may vary by model and language.
+
+## Licensing
+
+LocalASR code: MIT. Moonshine software and streaming STT models: MIT. Korean and Ukrainian legacy models: Moonshine Community License.
+
+See [LICENSE](LICENSE) and [third-party notices](../THIRD_PARTY_NOTICES.md).
+
+Powered by Moonshine AI.
