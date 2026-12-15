@@ -6,7 +6,7 @@
     "build": "node build.mjs"
   },
   "dependencies": {
-    "parakeet.js": "1.4.9",
+    "parakeet.js": "github:ysdede/parakeet.js#13018bce783cc48e7ec717de6dd437b883040896",
     "onnxruntime-web": "1.24.1"
   },
   "devDependencies": {

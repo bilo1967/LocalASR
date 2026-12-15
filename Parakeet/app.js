@@ -36,7 +36,10 @@ async function load(){
   const backend=$('backend').value;
   if(worker&&workerBackend===backend)return;
   resetWorker();
-  const current=new Worker('./runtime/worker.js',{type:'module'});
+  const workerUrl=new URL('./runtime/worker.js',location.href);
+  const response=await fetch(workerUrl,{method:'HEAD',cache:'no-cache'});
+  if(!response.ok)throw new Error('Parakeet runtime unavailable (HTTP '+response.status+'). Check the Vendor Parakeet runtime workflow.');
+  const current=new Worker(workerUrl,{type:'module'});
   worker=current;
   current.onmessage=({data})=>{
     if(data.type==='progress'){
