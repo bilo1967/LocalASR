@@ -1,5 +1,6 @@
 // Apply the saved theme before stylesheets load, avoiding a flash of the wrong theme.
 (function () {
+
     // Shared localStorage key: all LocalASR pages remember the same preference.
     const key = 'moonshine-test-theme';
     let dark = false;
